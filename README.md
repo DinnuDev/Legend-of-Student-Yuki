@@ -19,20 +19,62 @@ It also works as-is on GitHub Pages (Settings → Pages → deploy from the `mai
 
 First load downloads two character models (about 10 MB). Other characters load when a stage needs them, and the soundtrack streams in the background.
 
+## Open world
+
+The game is now an open world, about 800 × 800 m, explored in third person with a day/night cycle.
+
+| Area | What's there |
+|---|---|
+| Momiji Village 紅葉村 | Market stalls, the village shrine, a training yard, the smith's forge, Elder Hana and the villagers |
+| Maple Dojo 紅葉道場 | Walled courtyard under the maples, where Master Kagen waits |
+| Whispering Bamboo 竹林 | Dense bamboo, ink totems guarded by ink shades, and the bamboo shrine |
+| Moonmirror Lake 月鏡湖 | A long red bridge to the island pavilion and four shore lanterns to light at night |
+| Mirror Hill 鏡ヶ丘 | A torii path up to the mirror shrine and three bells to ring |
+| Shirayuki Peak 白雪峰 | A snowy bandit fort with towers and ice crystals |
+| Bandit Pass, Ronin Hollow | Bandit camps to clear |
+| Golden Rice Fields 稲田 | Paddies, farmhouses, scarecrows and haystacks |
+
+**Missions.** The story is retold as 8 main missions given by NPCs: talk, travel, break totems, light lanterns at night, ring bells and clear the fort. Each one ends with the side-view boss duel and all its moves. Win and you return to the world. There are also 5 side missions: herbs for the healer, two bandit bounties, ten golden koi charms, and a clean-sweep job for the smith. They reward Mon, free upgrade ranks and an outfit.
+
+**Combat in the world.** You fight bandits in real time. There are four bandit types (swordsman, spearman, archer, oni brute) plus ink shades and ronin. Only two enemies attack at once, and each attack is telegraphed by a glint or a red warning ring. Parrying staggers an enemy. Cleared camps come back after a while.
+
+**Breakables.** Crates, barrels, pots, sake jars, bamboo, fences, haystacks, scarecrows, training dummies, barricades, ice crystals and ink totems all break into physics debris. Many drop Mon, health or Ki orbs.
+
+**Interactables.** You can talk to NPCs and open 18 chests. Shrines heal you, save your game, set your respawn point, let you rest until night or morning, and unlock fast travel. You can also ring bells, light lanterns, gather moonpetal herbs, collect koi charms and read signposts and the notice board.
+
+**Map and journal (M).** The map shows explored areas, roads, camps and your objective. Tap a shrine you have found to travel there. Progress saves automatically.
+
 ## Controls
 
-Touch play uses an 8-way **D-pad** on the left and five action buttons on the right. Directions combine with Slash and Heavy to make different moves.
+### Open world
+
+| Action | Keyboard / mouse | Touch |
+|---|---|---|
+| Move / sprint | WASD, hold Shift to sprint | Left-thumb joystick, hold 疾 |
+| Look | Drag the mouse, wheel to zoom | Drag on the right side |
+| Slash combo | J or click | 斬 |
+| Charged heavy (hold) | U | 重 |
+| Guard / parry | K | 守 |
+| Dodge | Shift or L (tap) | 疾 |
+| Jump · air slash · plunge | Space, then J or U in the air | 跳 |
+| Ultimate (Ki full) | Q | 閃 |
+| Talk / open / pray | E | Contextual button (話, 箱, 祈…) |
+| Map & journal | M | 地図 |
+| Pause | Esc | Ⅱ |
+
+### Boss duels
+
+Touch play in duels uses an 8-way **D-pad** on the left and five action buttons on the right. Directions combine with Slash and Heavy to make the moves below.
 
 | Action | Keyboard | Touch |
 |---|---|---|
 | Move / crouch | A D (or ← →) / S (or ↓) | D-pad |
 | Jump | W or ↑ | D-pad ▲ |
-| Dash (invulnerable) | L or Shift, or double-tap a direction | 疾 DASH |
-| Slash (3-hit combo) | J | 斬 SLASH |
-| Heavy (hold to charge, breaks guard) | U | 重 HEAVY |
-| Guard / **parry** | K (tap just as the attack lands) | 守 GUARD |
-| Ultimate (Ki full) | Space | 閃 ULT |
-| Pause, move list, graphics | Esc or P | Ⅱ |
+| Dash | L or Shift, or double-tap a direction | 疾 |
+| Slash / Heavy (hold) | J / U | 斬 / 重 |
+| Guard / **parry** | K | 守 |
+| Ultimate | Space | 閃 |
+| Pause | Esc or P | Ⅱ |
 
 ### Move list
 
