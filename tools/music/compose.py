@@ -191,6 +191,110 @@ def finale():
 
 if __name__ == '__main__':
     import os; os.makedirs('music', exist_ok=True)
-    which = sys.argv[1:] or ['calm', 'battle', 'ink', 'mirror', 'final', 'clash', 'finale']
+    OLD = {'calm': calm, 'battle': battle, 'ink': ink, 'mirror': mirror, 'final': battle_core_final, 'clash': clash, 'finale': finale}
+    which = sys.argv[1:] or list(OLD)
     for w in which:
-        {'calm': calm, 'battle': battle, 'ink': ink, 'mirror': mirror, 'final': battle_core_final, 'clash': clash, 'finale': finale}[w]()
+        if w in OLD: OLD[w]()
+
+# ---------------- new themes ----------------
+def title():
+    """Main theme: koto + bells intro, shakuhachi leitmotif over strings, full choir/taiko statement, soft outro."""
+    bpm = 84; b = 60 / bpm; bar = 4 * b; bars = 24; mx = Mix(bars * bar)
+    prog = ['Dm', 'Bb', 'Gm', 'Asus', 'Dm', 'Bb', 'Eb', 'A']
+    LM = [(62, 1), (69, 1), (70, 1), (69, 1), (67, 2), (69, 2), (74, 3), (75, 1), (74, 2), (70, 2),
+          (69, 1.5), (70, .5), (67, 1), (63, 1), (62, 4), (0, 4),
+          (74, 1), (77, 1), (79, 2), (81, 3), (79, 1), (77, 2), (75, 2), (74, 4), (70, 2), (69, 2), (74, 8)]
+    mx.add(wind(bars * bar, .15), 0, 0, .7)
+    for i in range(bars):
+        c = prog[i % 8]; t0 = i * bar; sec = 'intro' if i < 4 else 'A' if i < 12 else 'B' if i < 20 else 'out'
+        if sec != 'intro': mx.add(strings(CH[c], bar * 1.02, .3 if sec == 'A' else .5 if sec == 'B' else .32, att=.6 if sec != 'B' else .3, rel=1.2), t0, 0, .55)
+        if sec in ('A', 'B', 'out'): mx.add(sub(ROOT[c], bar * .95, .32 if sec != 'B' else .45), t0, 0, .05)
+        for k in range(8):
+            if sec == 'intro' or R.random() < (.8 if sec == 'B' else .6):
+                mx.add(koto(ARP[c][k], 2.6, .32 + (.08 if k % 4 == 0 else 0), bend=1 if (k == 4 and R.random() < .35) else 0), t0 + k * b / 2, -.4 + .1 * k, .45)
+        if sec == 'B':
+            mx.add(choir([m + 12 for m in CH[c][1:]], bar * 1.02, .5, 'a', att=.5, rel=1), t0, .1, .65)
+            for st in (0, 6, 8): mx.add(taiko('o', .8 if st == 0 else .55), t0 + st * b / 4, 0, .45)
+            for st in (4, 12): mx.add(taiko('c', .55), t0 + st * b / 4, .25, .4)
+            if i % 2 == 1:
+                for st in range(12, 16): mx.add(taiko('c', .35 + .08 * (st - 12)), t0 + st * b / 4, -.2, .35)
+        if i in (0, 4, 12, 20): mx.add(bell(86 if i != 12 else 81, .5, 6), t0, .4, .75); mx.add(taiko('o', .5 if i != 12 else .9), t0, 0, .55)
+    melody(mx, LM, 4 * bar, b, vel=.62, send=.55)
+    melody(mx, [(m + 12 if m else 0, d) for m, d in LM[:16]], 12 * bar, b, vel=.55, send=.55, tr=0)
+    for k, (m, d) in enumerate(LM[16:]):
+        pass
+    t = 12 * bar
+    for m, d in LM:
+        if m: mx.add(strings([m + 12], d * b * .98, .5, att=.08, rel=.4, cutoff=4200), t, -.2, .5)
+        t += d * b
+        if t > 20 * bar: break
+    mx.render('title', rt=3.0, wetgain=.7)
+
+def dojo():
+    bpm = 78; b = 60 / bpm; bar = 4 * b; bars = 20; mx = Mix(bars * bar)
+    prog = ['D', 'G', 'Bm', 'A']
+    for i in range(bars):
+        c = prog[i % 4]; t0 = i * bar
+        mx.add(strings(CH[c], bar * 1.02, .22, att=1.0, rel=1.2, cutoff=1800), t0, 0, .6)
+        mx.add(sub(ROOT[c], bar * .9, .3), t0, 0, .05)
+        pat = [0, 2, 4, 5, 4, 2, 6, 4]
+        for k in range(8):
+            if R.random() < .82: mx.add(koto(ARP[c][pat[k]], 2.2, .3, bright=1.1), t0 + k * b / 2 + (b / 6 if k % 2 else 0), -.35, .45)
+        for st in (0, 3, 4, 6): mx.add(taiko('s', .14 if st else .2), t0 + st * b / 2, .4, .3)
+        if i % 4 == 0: mx.add(taiko('c', .25), t0, -.1, .5)
+        if i % 8 == 0: mx.add(bell(86, .3, 5), t0 + b, .5, .8)
+    T = [(74, 2), (76, 1), (78, 1), (81, 2), (78, 2), (76, 3), (74, 1), (71, 4), (74, 2), (78, 2), (76, 2), (74, 1), (71, 1), (69, 8)]
+    melody(mx, T, 4 * bar, b, vel=.45, send=.6, slide=-.5); melody(mx, T, 12 * bar, b, vel=.45, send=.6, slide=-.5, tr=-12)
+    mx.render('dojo', rt=2.6, wetgain=.6)
+
+def rin():
+    """Violet thunder rival: driving 144 bpm, staccato strings, fast koto, lightning sweeps."""
+    bpm = 144; b = 60 / bpm; bar = 4 * b; s16 = b / 4; bars = 32; mx = Mix(bars * bar)
+    prog = ['Gm', 'Eb', 'Bb', 'A']; OST = [0, 12, 7, 12, 3, 12, 7, 12, 0, 12, 7, 10, 8, 7, 3, 2]
+    for i in range(bars):
+        c = prog[(i // 2) % 4]; t0 = i * bar; root = ROOT[c]; full = 4 <= i < 28 and not (16 <= i < 18)
+        for st in ([0, 3, 8, 11] if full else [0, 8]): mx.add(taiko('o', .8 if st == 0 else .55), t0 + st * s16, 0, .35)
+        if full:
+            for st in (4, 12): mx.add(taiko('c', .75), t0 + st * s16, .25, .3)
+            for st in range(16): mx.add(taiko('s', .4 if st % 4 == 2 else .18), t0 + st * s16, .5, .15)
+            for st in range(0, 16, 2): mx.add(strings([m + 12 for m in CH[c][1:]], s16 * 1.4, .45, att=.01, rel=.15, cutoff=5000), t0 + st * s16, -.1, .35)
+            for st in (0, 8): mx.add(sub(root, bar / 2 * .9, .55), t0 + st * s16, 0, 0)
+        base = 55 + (root - 31)
+        while base > 62: base -= 12
+        for st in range(16): mx.add(koto(base + OST[st], .35, .3 + (.12 if st % 4 == 0 else 0), bright=1.6), t0 + st * s16, -.45, .22)
+        if i % 4 == 3:
+            n = int(bar * SR); t = np.arange(n) / SR
+            sw = sosfilt(bp(1500, 7000), np.random.default_rng(i).standard_normal(n)) * np.exp(-((t - bar * .75) * 6) ** 2) * .35
+            mx.add(sw, t0, (-1) ** i * .6, .6)
+    P = [(67, 1), (70, 1), (74, 2), (75, 1), (74, 1), (70, 2), (69, 1), (70, 1), (69, 1), (67, 1), (62, 4),
+         (67, 1), (70, 1), (74, 2), (79, 2), (77, 1), (75, 1), (74, 2), (75, 1), (74, .5), (70, .5), (69, 4)]
+    melody(mx, P, 6 * bar, b, vel=.6, send=.45); melody(mx, P, 20 * bar, b, vel=.65, send=.45, tr=12)
+    mx.render('rin', rt=1.9, wetgain=.5)
+
+def snow():
+    """Crimson ronin in the snow pass: heavy odaiko, tremolo strings, lamenting shakuhachi, bells, wind."""
+    bpm = 116; b = 60 / bpm; bar = 4 * b; s16 = b / 4; bars = 28; mx = Mix(bars * bar)
+    prog = ['Dm', 'Gm', 'Bb', 'A']
+    mx.add(wind(bars * bar, .45), 0, -.3, .7)
+    for i in range(bars):
+        c = prog[i % 4]; t0 = i * bar; sec = 'intro' if i < 4 else 'A' if i < 14 else 'break' if i < 16 else 'B'
+        for st in ([0, 8] if sec in ('intro', 'break') else [0, 6, 8, 14]): mx.add(taiko('o', .9 if st == 0 else .6), t0 + st * s16, 0, .45)
+        if sec in ('A', 'B'):
+            for st in (4, 12): mx.add(taiko('c', .7), t0 + st * s16, .2, .35)
+            if sec == 'B':
+                for st in range(16): mx.add(taiko('s', .2 + (.15 if st % 4 == 0 else 0)), t0 + st * s16, .45, .2)
+            n = int(bar * 1.01 * SR) + int(.6 * SR); t = np.arange(n) / SR
+            s = strings(CH[c], bar * 1.01, .5 if sec == 'B' else .38, att=.2, rel=.6, cutoff=3600)
+            mx.add(s * (.55 + .45 * np.sin(2 * np.pi * 11 * t[:len(s)]) ** 2), t0, 0, .5)
+            for st in (0, 8): mx.add(sub(ROOT[c], bar / 2 * .9, .5), t0 + st * s16, 0, 0)
+        if sec == 'B': mx.add(choir([m + 12 for m in CH[c][1:]], bar * 1.01, .4, 'o', att=.4, rel=1), t0, .1, .65)
+        for k in range(0, 8, 2 if sec != 'B' else 1): mx.add(koto(ARP[c][k], 1.6, .25, bright=.9), t0 + k * b / 2, -.4, .45)
+        if i % 4 == 0: mx.add(bell(86 if i % 8 == 0 else 85, .35, 6), t0 + b, .5, .8)
+    L = [(74, 3), (75, 1), (74, 2), (70, 2), (69, 4), (67, 2), (69, 2), (70, 3), (69, 1), (67, 2), (63, 2), (62, 8),
+         (74, 2), (77, 2), (79, 3), (77, 1), (75, 2), (74, 2), (70, 4), (69, 2), (70, 1), (69, 1), (62, 8)]
+    melody(mx, L, 4 * bar, b, vel=.62, send=.6, slide=-2); melody(mx, L[:12], 18 * bar, b, vel=.66, send=.6, slide=-2, tr=12)
+    mx.render('snow', rt=3.2, wetgain=.72)
+
+NEW = {'title': title, 'dojo': dojo, 'rin': rin, 'snow': snow}
+if __name__ == '__main__' and sys.argv[1:] and all(a in NEW for a in sys.argv[1:]):
+    for a in sys.argv[1:]: NEW[a]()

@@ -52,4 +52,4 @@ def master(n,I):
         g=ImageOps.grayscale(I.convert('RGB'));c=ImageOps.colorize(g,black=(8,6,7),mid=(34,28,30),white=(88,80,82));return (c,'jpg',1024)
     if n.startswith('nm_'):return (I,'jpg',1024)
     return (I,'jpg',1024) if I.mode=='RGB' else None
-process(sys.argv[1],sys.argv[2],girl if sys.argv[3]=='girl' else master)
+if __name__=="__main__":process(sys.argv[1],sys.argv[2],girl if sys.argv[3]=="girl" else master)
