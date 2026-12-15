@@ -21,14 +21,39 @@ First load downloads two character models (about 10 MB). Other characters load w
 
 ## Controls
 
+Touch play uses an 8-way **D-pad** on the left and five action buttons on the right. Directions combine with Slash and Heavy to make different moves.
+
 | Action | Keyboard | Touch |
 |---|---|---|
-| Move | A / D or ← / → | Drag on the left side of the screen |
-| Dash (invulnerable) | L or Shift | Flick quickly on the left side |
-| Slash (3-hit combo) | J | 斬 |
-| Guard / **parry** | K (tap just as the attack lands to parry) | 守 |
-| Ultimate (when Ki is full) | Space | 閃 |
-| Advance dialogue / skip cutscene | Enter / Esc | Tap / SKIP |
+| Move / crouch | A D (or ← →) / S (or ↓) | D-pad |
+| Jump | W or ↑ | D-pad ▲ |
+| Dash (invulnerable) | L or Shift, or double-tap a direction | 疾 DASH |
+| Slash (3-hit combo) | J | 斬 SLASH |
+| Heavy (hold to charge, breaks guard) | U | 重 HEAVY |
+| Guard / **parry** | K (tap just as the attack lands) | 守 GUARD |
+| Ultimate (Ki full) | Space | 閃 ULT |
+| Pause, move list, graphics | Esc or P | Ⅱ |
+
+### Move list
+
+| Move | Input | What it does |
+|---|---|---|
+| Lunge | → + Slash | Long-reach thrust, staggers |
+| Sweep | ↓ + Slash | Low attack that knocks down |
+| Counter stance | ← + Slash | Catches the next attack and strikes back hard |
+| Rising cut | Jump, then Slash right away | Launches into the air for a juggle |
+| Air slash | Slash in the air | Juggle follow-up |
+| Plunge | Heavy in the air | Dive down with a shockwave |
+| Charged cleave | Hold Heavy, release | Guard-breaking blow; stronger the longer you hold |
+| Ki wave | ↓ + Heavy | Ranged crescent wave (costs Ki) |
+| Quickdraw | → + Heavy | Dashing iai cut (costs Ki) |
+| Whirlwind | ← + Heavy | Two-hit spin (costs Ki) |
+
+Jump over low sweeps, crouch under waves, and watch for red warning rings on the ground before area attacks.
+
+### Longer fights
+
+Every opponent has more health. Bosses now fight in **forms**: at set health thresholds they power up into a second (and for the final master, third) form with new attacks such as Rin's thunder flurry, Tsubaki's flame pillars and the Mirror copying your last move.
 
 Phones held upright get the game rotated into landscape automatically; on Android it also tries to go full-screen and lock landscape.
 
@@ -91,6 +116,8 @@ python3 tools/music/compose.py title dojo rin snow # the newer themes
 - [@pixiv/three-vrm](https://github.com/pixiv/three-vrm) 3.4: VRM 0.x and 1.0 loading, MToon toon shading, spring-bone hair, facial expressions
 - Two-bone IK for arms and legs, keyframed attack clips, Verlet-simulated hair, robes and scarves
 - Characters are loaded on demand and unloaded when no scene needs them, to keep phone memory low
+- Graphics settings (Low, High, Ultra): physically based floor materials per stage (stone, moss, water, snow) with normal and roughness maps and wet puddles, environment-map reflections, volumetric-style light shafts, and Ultra adds 4K shadow maps and high-resolution mirror reflections
+- **Ray-traced Photo Mode** (pause → Ray-Traced Photo): path-traces the paused frame with [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer) for real reflections, soft shadows and bounced light. Real-time gameplay uses rasterised lighting; true ray tracing is only in Photo Mode
 - Web Audio for sound effects and gapless, crossfaded music loops
 
 ## Credits and licences
