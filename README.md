@@ -50,15 +50,19 @@ The game is now an open world, about 800 × 800 m, explored in third person with
 
 | Action | Keyboard / mouse | Touch |
 |---|---|---|
-| Move / sprint | WASD, hold Shift to sprint | Left-thumb joystick, hold 疾 |
-| Look | Drag the mouse, wheel to zoom | Drag on the right side |
+| Move / sprint | WASD, hold Shift to sprint | Floating joystick under your left thumb; push it past the top to lock auto-run |
+| Look | Drag the mouse, wheel to zoom | Drag anywhere on the right half of the screen |
 | Slash combo | J or click | 斬 |
 | Charged heavy (hold) | U | 重 |
 | Guard / parry | K | 守 |
 | Dodge | Shift or L (tap) | 疾 |
 | Jump · air slash · plunge | Space, then J or U in the air | 跳 |
 | Ultimate (Ki full) | Q | 閃 |
-| Talk / open / pray | E | Contextual button (話, 箱, 祈…) |
+| Talk / open / pray | E | Pop-up action pill (話 Talk, 箱 Open, 祈 Pray…) |
+
+On phones the buttons follow the situation, as in PUBG-style games. Guard and Heavy only appear in combat (Heavy also in the air for the plunge). Ultimate appears and pulses when Ki is full. The action pill only shows near something you can use, and the controls step aside during dialogue.
+
+Villagers follow daily routines. They walk between market stalls, doorways, the well, the notice board and the shrine, turning and easing into their steps. They steer around each other and you, and when they arrive they browse, pray, look around or chat with a neighbour.
 | Map & journal | M | 地図 |
 | Pause | Esc | Ⅱ |
 
